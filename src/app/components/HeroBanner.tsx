@@ -491,7 +491,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
       </div>
 
       {/* Media Type Indicator */}
-      <div className="absolute top-4 right-4 z-30 bg-black/50 text-white px-3 py-2 rounded-lg flex items-center gap-2 backdrop-blur-sm">
+      <div className="hidden absolute top-4 right-4 z-30 bg-black/50 text-white px-3 py-2 rounded-lg flex items-center gap-2 backdrop-blur-sm">
         {currentSlideType === 1 && activeVideoIndex === currentSlide ? (
           <>
             <VideoCameraIcon className="w-4 h-4" />
@@ -513,7 +513,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
       {/* Autoplay Toggle */}
       <button
         onClick={toggleAutoPlay}
-        className={`absolute top-4 left-4 z-30 bg-black/50 hover:bg-black/70 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-all duration-300 backdrop-blur-sm ${
+        className={`hidden absolute top-4 left-4 z-30 bg-black/50 hover:bg-black/70 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-all duration-300 backdrop-blur-sm ${
           isHovered ? 'opacity-100' : 'opacity-0'
         }`}
       >

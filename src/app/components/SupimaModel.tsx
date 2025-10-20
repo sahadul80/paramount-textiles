@@ -5,7 +5,7 @@ import { Group, Object3DEventMap } from 'three'
 import { Suspense } from 'react'
 
 function Model() {
-  const gltf = useGLTF('/supima.glb')
+  const gltf = useGLTF('/supima2.glb')
   
   useFrame((state, delta) => {
     if (gltf.scene) {
@@ -14,11 +14,13 @@ function Model() {
   })
 
   return (
-    <primitive 
-      object={gltf.scene as Group<Object3DEventMap>} 
-      scale={2} 
-      position={[0, 0, 0]}
-    />
+    <>
+      <primitive 
+        object={gltf.scene as Group<Object3DEventMap>} 
+        scale={2} 
+        position={[0, 0, 0]}
+      />
+    </>
   )
 }
 
@@ -26,7 +28,7 @@ function Model() {
 function ModelFallback() {
   return (
     <mesh>
-      <boxGeometry args={[1, 1, 1]} />
+      <boxGeometry args={[2, 2, 2]} />
       <meshStandardMaterial color="gray" />
     </mesh>
   )

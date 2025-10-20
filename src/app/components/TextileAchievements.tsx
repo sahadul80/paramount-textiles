@@ -71,7 +71,7 @@ const AchievementCard: React.FC<AchievementCardProps> = ({ stat, isInView }) => 
       <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/20 to-transparent opacity-50" />
       <div className="absolute -inset-1 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-30 blur-sm" />
       
-      <div className="relative z-10">
+      <div className="relative">
         <div className="flex items-center justify-between mb-4">
           <div className={`p-3 rounded-xl ${stat.color.replace('border', 'bg').replace('text', 'bg')} bg-opacity-20`}>
             {stat.icon}
@@ -236,7 +236,7 @@ const TextileAchievements3D: React.FC = () => {
         />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 py-16">
+      <div className="relative container mx-auto px-4 py-16">
         {/* Header */}
         <motion.div
           className="text-center mb-16"
@@ -411,7 +411,7 @@ const TextileAchievements3D: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="relative z-10 flex items-center gap-2">
+            <span className="relative flex items-center gap-2">
               <FiHeart className="w-5 h-5" />
               Join Our Success Story
             </span>

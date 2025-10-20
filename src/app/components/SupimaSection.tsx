@@ -59,22 +59,18 @@ const SupimaSection = () => {
   }
 
   return (
-    <section className="relative flex flex-col items-center justify-center max-h-screen overflow-hidden bg-background text-secondary">
-        <div>
-        <motion.h4
-            className="text-indigo-600 font-semibold tracking-wide uppercase text-sm"
-        >
-            About SUPIMA Cotton
-        </motion.h4>
+    <section className="relative flex flex-col items-center justify-center h-full w-full overflow-hidden bg-background text-secondary p-4">
+        <div className='m-4'>
+          <motion.h4 className="text-indigo-600 font-semibold tracking-wide uppercase text-sm" >
+              About SUPIMA Cotton
+          </motion.h4>
 
-        <motion.h2
-            className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight text-primary"
-        >
-            What sets <span className="text-purple-600">SUPIMA</span> apart from all other cottons?
-        </motion.h2>
+          <motion.h2 className="text-xl md:text-2xl lg:text-4xl font-bold leading-tight text-primary">
+              What sets <span className="text-purple-600">SUPIMA</span> apart from all other cottons?
+          </motion.h2>
         </div>
 
-      <div className="relative z-10 flex flex-col sm:flex-row gap-6 max-w-7xl w-full items-center justify-center min-h-[80vh]">
+      <div className="relative flex flex-col sm:flex-row gap-2 max-w-[100vw] w-full items-center justify-center min-h-[50vh]">
         
         {/* LEFT COLUMN - Content */}
         <motion.div
@@ -101,7 +97,7 @@ const SupimaSection = () => {
             {features.map((feature, index) => (
               <motion.li
                 key={index}
-                className="flex items-start gap-2 p-2 rounded-lg bg-background shadow-sm hover:bg-indigo-50 transition-colors duration-200 cursor-pointer"
+                className="flex items-start gap-2 p-2 rounded-lg bg-background shadow-sm hover:bg-foreground transition-colors duration-200 cursor-pointer"
                 whileHover={{ x: 4 }} // Simplified hover
               >
                 <motion.div
@@ -137,7 +133,7 @@ const SupimaSection = () => {
 
         {/* RIGHT COLUMN - 3D Model */}
         <motion.div
-          className="w-full sm:w-1/2 h-[360px] lg:h-[480px]"
+          className="w-full sm:w-1/2 h-[360px] w-[360px] sm:h-[480px] sm:w-[480px]"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }} // Faster transition
@@ -145,7 +141,7 @@ const SupimaSection = () => {
         >
           <div className="w-full h-full rounded-2xl overflow-hidden bg-foreground shadow-lg">
             {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-background z-10 rounded-2xl">
+              <div className="absolute inset-0 flex items-center justify-center bg-background rounded-2xl">
                 <ParamountLoader />
               </div>
             )}
@@ -158,7 +154,7 @@ const SupimaSection = () => {
                   near: 0.1,
                   far: 1000
                 }}
-                className="w-full h-full"
+                className="w-full h-full shadow-xl"
                 performance={{ min: 0.5 }} // Performance optimization
                 dpr={[1, 2]} // Dynamic pixel ratio for performance
               >
@@ -200,23 +196,6 @@ const SupimaSection = () => {
           <div className="w-3 h-3 border-r border-b border-gray-400 transform rotate-45 animate-bounce"></div>
         </div>
       </motion.div>
-
-      <style jsx>{`
-        @keyframes float-slow {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-        .animate-float-slow {
-          animation: float-slow 8s ease-in-out infinite;
-        }
-        .animation-delay-2s {
-          animation-delay: 2s;
-        }
-      `}</style>
     </section>
   )
 }

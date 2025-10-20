@@ -3,6 +3,8 @@
 import dynamic from 'next/dynamic'
 import { useState, useEffect, useRef } from 'react'
 import ParamountLoader from './components/Loader'
+import Footer from './components/Footer'
+import Header from './components/Header'
 
 // Types for hero data
 interface HeroData {
@@ -215,6 +217,7 @@ export default function Home() {
   return (
     <div className="page-root">
       <main className="page-main relative overflow-hidden">
+        <Header/>
 
         {/* Hero Banner - Load immediately */}
         <section className="relative">
@@ -293,6 +296,7 @@ export default function Home() {
             <SectionLoader height="70vh" />
           )}
         </section>
+        <Footer/>
       </main>
     </div>
   )
